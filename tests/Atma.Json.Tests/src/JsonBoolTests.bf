@@ -55,7 +55,7 @@ namespace Atma.Json.Tests
 		{
 			{
 				let json = scope String();
-				Assert.IsTrue(JsonConvert.Serialize<bool?>(null, json));
+				Assert.IsTrue(JsonConvert.Serialize<bool?>(default, json));
 				Assert.EqualTo(json, "null");
 			}
 			{

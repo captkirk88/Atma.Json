@@ -47,7 +47,6 @@ namespace Atma
 		public override bool ReadJson(JsonReader reader, Type type, void* target)
 		{
 			let dictType = type as SpecializedGenericType;
-			let genericTypeKey = dictType.GetGenericArg(0);
 			let genericTypeValue = dictType.GetGenericArg(1);
 
 			MethodInfo addMethod = default;

@@ -5,3 +5,11 @@ Dependencies = {corlib = "*", "Atma.Json" = "*", corlib = "*"}
 Name = "Atma.Json.Tests"
 TargetType = "BeefTest"
 StartupObject = "Atma.Json.Tests.Program"
+
+[[Project.DistinctOptions]]
+Filter = "System.Collections.List<*>;System.Collections.Dictionary<*,*>"
+ReflectAlwaysInclude = "IncludeAll"
+ReflectStaticMethods = true
+ReflectNonStaticMethods = true
+ReflectConstructors = true
+ReflectMethodFilter = "__BfCtor;Add"

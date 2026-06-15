@@ -65,8 +65,8 @@ namespace Atma
 
 			if (obj == null)
 			{
-				if (type.CreateObject() case .Ok(let val))
-					obj = val;
+				if (type.CreateObject() case .Ok(let createdVal))
+					obj = createdVal;
 				else
 					return false;
 				*(int*)target = (int)Internal.UnsafeCastToPtr(obj);

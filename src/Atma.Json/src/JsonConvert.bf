@@ -16,7 +16,7 @@ namespace Atma
 			return true;
 		}
 
-		public static Result<bool> Deserialize<T>(T target, StringView json)
+		public static Result<bool> DeserializeInto<T>(T target, StringView json)
 			where T : class
 		{
 			var reader = scope JsonReader();
@@ -24,7 +24,7 @@ namespace Atma
 			return reader.Parse<T>(&target, json);
 		}
 
-		public static Result<bool> Deserialize<T>(T* target, StringView json)
+		public static Result<bool> DeserializeInto<T>(T* target, StringView json)
 			where T : struct
 		{
 			var reader = scope JsonReader();

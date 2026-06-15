@@ -124,7 +124,7 @@ namespace Atma
 				let n = (Nullable<T>*)target;
 				if (reader.Current.type == .Null)
 				{
-					*n = null;
+					*n = default;
 					reader.Next();
 					return true;
 				}

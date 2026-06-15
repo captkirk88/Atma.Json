@@ -70,18 +70,18 @@ namespace Atma.Json.Tests
 			}
 			{
 				//You can also pass in your own references
-				let result = JsonConvert.Deserialize(..scope StringRef(10), "{text:'hello world'}");
+				let result = JsonConvert.DeserializeInto(..scope StringRef(10), "{text:'hello world'}");
 				Console.WriteLine(scope $"{result.Text}, {result.x}");
 				//delete result; //there is no need to delete since it was scoped
 			}
 
 			JsonConfig.AddConverter(new JsonVec2Converter());
 			//deseriealize simple struct from string
-			if (JsonConvert.Deserialize<Vec2<float>>("[1.1,7.9]") case .Ok(let v2))
-				Console.WriteLine(v2.ToString(..scope String()));//Output: [x:1.1, y:7.9]
+			if (JsonConvert.Deserialize<Vec2<float>>("[1.1,7.9]") case .Ok(let v2_2))
+				Console.WriteLine(v2_2.ToString(..scope String()));//Output: [x:1.1, y:7.9]
 			{
 				//you can also pass in your own structs by pointer
-				let result = JsonConvert.Deserialize(..scope Vec2<float>[1]* , "[1.1,7.9]");
+				let result = JsonConvert.DeserializeInto(..scope Vec2<float>[1]* , "[1.1,7.9]");
 				Console.WriteLine(result.ToString(..scope String()));//Output: [x:1.1, y:7.9]
 			}
 		}
