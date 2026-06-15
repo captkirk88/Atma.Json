@@ -32,8 +32,8 @@ namespace Atma.Json.Tests
 				var v = val.Values;
 				for (var i < val.Count)
 				{
-					Assert.IsTrue(v.Current - i - 0.35 < 0.00001);
 					v.MoveNext();
+					Assert.IsTrue(v.Current - i - 0.35 < 0.00001);
 				}
 				DeleteDictionaryAndKeys!(val);
 			}

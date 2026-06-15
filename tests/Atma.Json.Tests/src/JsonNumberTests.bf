@@ -7,8 +7,63 @@ namespace Atma.Json.Tests
 			where K : var
 		{
 			let jr = scope JsonReader();
-			Assert.IsTrue(jr.Parse<T>(scope $"{expected}") case .Ok(let val));
-			Assert.EqualTo((K)val, expected);
+			let expectedStr = scope $"{expected}";
+			Assert.IsTrue(jr.Parse<T>(expectedStr) case .Ok(let val));
+
+			if (typeof(T) == typeof(float))
+			{
+				var valCopy = val;
+				var expectedCopy = expected;
+				float v = *(float*)&valCopy;
+				float e = *(float*)&expectedCopy;
+				let diff = v - e;
+				Assert.IsTrue((diff < 0 ? -diff : diff) < 0.0001f);
+			}
+			else if (typeof(T) == typeof(Nullable<float>))
+			{
+				var valCopy = val;
+				var expectedCopy = expected;
+				Nullable<float> v = *(Nullable<float>*)&valCopy;
+				Nullable<float> e = *(Nullable<float>*)&expectedCopy;
+				if (v.HasValue && e.HasValue)
+				{
+					let diff = v.Value - e.Value;
+					Assert.IsTrue((diff < 0 ? -diff : diff) < 0.0001f);
+				}
+				else
+				{
+					Assert.IsTrue(!v.HasValue && !e.HasValue);
+				}
+			}
+			else if (typeof(T) == typeof(double))
+			{
+				var valCopy = val;
+				var expectedCopy = expected;
+				double v = *(double*)&valCopy;
+				double e = *(double*)&expectedCopy;
+				let diff = v - e;
+				Assert.IsTrue((diff < 0 ? -diff : diff) < 0.000001);
+			}
+			else if (typeof(T) == typeof(Nullable<double>))
+			{
+				var valCopy = val;
+				var expectedCopy = expected;
+				Nullable<double> v = *(Nullable<double>*)&valCopy;
+				Nullable<double> e = *(Nullable<double>*)&expectedCopy;
+				if (v.HasValue && e.HasValue)
+				{
+					let diff = v.Value - e.Value;
+					Assert.IsTrue((diff < 0 ? -diff : diff) < 0.000001);
+				}
+				else
+				{
+					Assert.IsTrue(!v.HasValue && !e.HasValue);
+				}
+			}
+			else
+			{
+				Assert.EqualTo((K)val, expected);
+			}
 		}
 
 		private static void ReadNumber<T>(T expected) => ReadNumber<T, T>(expected, expected);

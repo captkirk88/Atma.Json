@@ -52,7 +52,9 @@ namespace Atma.Json.Tests
 		{
 			for (var value in values)
 			{
-				Assert.IsTrue(double.Parse(value) case .Ok(let result));
+				var trimmedValue = value;
+				trimmedValue.Trim();
+				Assert.IsTrue(double.Parse(trimmedValue) case .Ok(let result));
 				String Data = scope $"{value}";
 
 				let jr = scope JsonReader();

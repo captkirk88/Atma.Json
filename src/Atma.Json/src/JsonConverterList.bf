@@ -41,13 +41,6 @@ namespace Atma
 
 		public override bool ReadJson(JsonReader reader, Type type, void* target)
 		{
-			let listType = type as SpecializedGenericType;
-			let genericType = listType.GetGenericArg(0);
-			MethodInfo addMethod;
-			if (listType.GetMethod("Add") case .Ok(let val))
-				addMethod = val;
-			else
-				return false;
 			var obj = Internal.UnsafeCastToObject(*(void**)target);
 
 			if (reader.Current.type == .Null)
@@ -57,6 +50,20 @@ namespace Atma
 
 				return true;
 			}
+
+			let listType = type as SpecializedGenericType;
+			let genericType = listType.GetGenericArg(0);
+			MethodInfo addMethod = default;
+			for (let m in listType.GetMethods())
+			{
+				if (m.Name == "Add" && m.ParamCount == 1)
+				{
+					addMethod = m;
+					break;
+				}
+			}
+			if (addMethod == default)
+				return false;
 			if (!reader.Expect(.ArrayStart, let token))
 				return false;
 
@@ -93,7 +100,13 @@ namespace Atma
 					ptr = Variant.Alloc(genericType, out varVal);
 					if (!reader.Parse(genericType, ptr))
 						return false;
-					Add!(varVal.GetValueData());
+					if (varVal.GetBoxed() case .Ok(let boxedVal))
+					{
+						Add!(boxedVal);
+						defer delete boxedVal;
+					}
+					else
+						return false;
 				}
 				else
 				{

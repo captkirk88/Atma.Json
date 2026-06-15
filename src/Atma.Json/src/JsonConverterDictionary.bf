@@ -46,6 +46,16 @@ namespace Atma
 
 		public override bool ReadJson(JsonReader reader, Type type, void* target)
 		{
+			var obj = Internal.UnsafeCastToObject(*(void**)target);
+
+			if (reader.Current.type == .Null)
+			{
+				if (obj != null)
+					deleteObject();
+
+				return true;
+			}
+
 			let dictType = type as SpecializedGenericType;
 			let genericTypeValue = dictType.GetGenericArg(1);
 
@@ -61,16 +71,6 @@ namespace Atma
 			}
 			if (addMethod == default)
 				return false;
-
-			var obj = Internal.UnsafeCastToObject(*(void**)target);
-
-			if (reader.Current.type == .Null)
-			{
-				if (obj != null)
-					deleteObject();
-
-				return true;
-			}
 			if (!reader.Expect(.ObjectStart, let token))
 				return false;
 
@@ -119,7 +119,13 @@ namespace Atma
 					ptr = Variant.Alloc(genericTypeValue, out varVal);
 					if (!reader.Parse(genericTypeValue, ptr))
 						return false;
-					Add!(varVal.GetValueData());
+					if (varVal.GetBoxed() case .Ok(let boxedVal))
+					{
+						Add!(boxedVal);
+						defer delete boxedVal;
+					}
+					else
+						return false;
 				}
 				else
 				{
